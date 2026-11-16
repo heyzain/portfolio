@@ -131,6 +131,17 @@
   visibility: hidden;
 }
 
+/* Keep the portfolio readable when scripts are disabled or unavailable. */
+@media (scripting: none) {
+  .splash-loader {
+    display: none;
+  }
+
+  [data-hero-ready="false"] [data-hero-reveal] {
+    visibility: visible;
+  }
+}
+
 /* Outline display type */
 @utility text-outline-ink {
   color: transparent;

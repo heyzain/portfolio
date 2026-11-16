@@ -40,83 +40,11 @@ export const metadata: Metadata = {
 };
 
 const PROJECT_CASE_STUDY_SLUGS: Record<string, string> = {
-  "MT4Life Platform": "mt4life",
-  "ReadMyCup": "readmycup",
-  "DentalBox": "dentalbox",
-  "Bookmi": "bookmi",
   "Zentrix": "zentrix",
   "LinkVault": "linkvault",
 };
 
 const detailedProjects = [
-  {
-    title: "MT4Life Platform",
-    subtitle: "Founder education, personal growth & executive life-audit ecosystem",
-    category: "EDTECH & FOUNDER OS",
-    stack: "React 18 · Node.js · Express · MongoDB · React Native · Socket.IO · OpenAI · Tailwind",
-    role: "Full-Stack Developer @ Kakushin",
-    problem:
-      "Founders and executives lacked an integrated digital ecosystem to conduct structured life audits, track habits, review multimedia flipbooks, and access mentorship without juggling disconnected tools.",
-    built:
-      "Engineered full-stack architecture across web and mobile. Built interactive flipbook engines with embedded assessments, habit progression trackers, real-time messaging via Socket.IO, Zoom workshop integrations, and OpenAI-powered advisory prompts.",
-    challenge:
-      "Synchronizing real-time interactive assessment state across web and mobile clients while maintaining smooth flipbook animations and low-latency websocket channels.",
-    outcome:
-      "Delivered a production-ready ecosystem utilized by founders for executive growth audits, with seamless cross-platform synchronization.",
-    githubLink: "https://github.com/kakushinas2/MT4_app",
-    liveLink: "",
-  },
-  {
-    title: "ReadMyCup",
-    subtitle: "AI-powered coffee cup reading & tasseography platform",
-    category: "AI & COMMERCE",
-    stack: "Next.js · React · TypeScript · MongoDB · OpenAI GPT-4o · Stripe · Postmark",
-    role: "Full-Stack Developer @ Kakushin",
-    problem:
-      "Traditional coffee cup readings are manual and inaccessible. The challenge was converting complex visual patterns from cup ground images into structured, personalized, and culturally grounded readings automatically.",
-    built:
-      "Developed an end-to-end AI tasseography platform. Architected image upload pipelines sending visual inputs to GPT-4o vision, generating structured 5-part readings (Summary, Past, Present, Future, Advice). Built NextAuth user authentication, Stripe pay-per-reading credit packages, and an admin dashboard tracking AI token costs and Postmark campaign performance.",
-    challenge:
-      "Mitigating AI prompt drift and managing vision API latency, ensuring users receive structured, formatted reading responses without timeouts.",
-    outcome:
-      "Successfully launched with automated credit deduction, high reading accuracy, and positive customer retention metrics.",
-    githubLink: "https://github.com/Kakushin-Create/readmycup_web_deploy",
-    liveLink: "",
-  },
-  {
-    title: "DentalBox",
-    subtitle: "Multi-vendor B2B dental e-commerce & lab management platform",
-    category: "HEALTHCARE B2B & LAB OS",
-    stack: "Next.js 14 · TypeScript · Node.js · MongoDB · Stripe Connect · Three.js · Socket.IO",
-    role: "Full-Stack Developer @ Kakushin",
-    problem:
-      "Dental clinics, dental laboratories, material suppliers, and couriers had no unified marketplace to handle fragmented procurement, customized lab prescriptions, and split disbursements.",
-    built:
-      "Architected multi-vendor B2B marketplace featuring multi-vendor cart checkout with Stripe Connect split payouts, Three.js 3D dental impression visualization, digital prescription pipelines, real-time courier tracking via Socket.IO, and affiliate commission wallets.",
-    challenge:
-      "Designing complex database transactions ensuring multi-vendor orders correctly apportion inventory, split payouts across vendor Stripe accounts, and maintain accurate ledger states.",
-    outcome:
-      "Streamlined dental laboratory workflow and clinic orders into a single operating platform.",
-    githubLink: "https://github.com/kakushinas2/dentalBox",
-    liveLink: "",
-  },
-  {
-    title: "Bookmi",
-    subtitle: "Spot & service booking marketplace (Airbnb-style UI/UX)",
-    category: "BOOKING ENGINE & MARKETPLACE",
-    stack: "React · Node.js · Express · MongoDB · React Native · Stripe · Calendar Sync",
-    role: "Full-Stack Developer @ Kakushin",
-    problem:
-      "Event organizers and venue owners experienced double-booking conflicts, opaque availability schedules, and disconnected communication channels.",
-    built:
-      "Built multi-role marketplace supporting Customers, Hosts, Providers, and Admins. Designed calendar synchronization (Google & Outlook), real-time booking negotiation chat, availability slot locking, and Stripe escrow payments.",
-    challenge:
-      "Preventing race conditions during simultaneous booking requests for high-demand time slots with pessimistic database locking in MongoDB.",
-    outcome:
-      "A fast, responsive booking platform with zero double-booking occurrences and fluid multi-role management.",
-    githubLink: "https://github.com/kakushinas2/bookmi",
-    liveLink: "",
-  },
   {
     title: "ShopRehan",
     subtitle: "Full-stack e-commerce marketplace",

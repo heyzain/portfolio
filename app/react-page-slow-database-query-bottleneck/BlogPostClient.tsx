@@ -590,7 +590,7 @@ Index / storage strategy`}
                   Production Case Study
                 </span>
                 <p className="mt-1 text-xs sm:text-sm leading-relaxed text-ink/85">
-                  I tackled these compound index and execution plan bottlenecks directly when engineering the multi-vendor transaction pipelines for <Link href="/projects/dentalbox" className="font-semibold text-accent underline underline-offset-2 hover:text-ink">DentalBox</Link>, ensuring multi-supplier checkouts maintain strict ledger consistency without latency spikes.
+                  I tackled these compound index and execution plan bottlenecks directly when engineering the multi-vendor transaction pipelines for DentalBox, ensuring multi-supplier checkouts maintain strict ledger consistency without latency spikes.
                 </p>
               </div>
             </section>
@@ -801,12 +801,6 @@ query D`}
             </Link>
 
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <Link
-                href="/projects/dentalbox"
-                className="group inline-flex items-center gap-1 font-bold text-accent hover:underline"
-              >
-                <span>Project: DentalBox Case Study -&gt;</span>
-              </Link>
               <Link
                 href="/structuring-full-stack-react-apps-for-speed"
                 className="group inline-flex items-center gap-1 font-bold text-accent hover:underline"

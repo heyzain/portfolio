@@ -1,0 +1,11 @@
+.code :global(.token.comment) { color: #b3aea1; }
+.code :global(.token.keyword),
+.code :global(.token.tag) { color: #ffad96; }
+.code :global(.token.string),
+.code :global(.token.attr-value) { color: #c7dda3; }
+.code :global(.token.function),
+.code :global(.token.attr-name) { color: #f3cf91; }
+.code :global(.token.number),
+.code :global(.token.boolean) { color: #d7baff; }
+.code :global(.token.punctuation),
+.code :global(.token.operator) { color: #ded7c8; }

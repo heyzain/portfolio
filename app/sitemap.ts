@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
+import { asyncUiArticle } from "@/content/async-ui-article";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Omit lastModified until genuine per-page content revision dates are tracked.
@@ -35,6 +36,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl("/writing"),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: absoluteUrl(asyncUiArticle.slug),
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: absoluteUrl("/react-page-slow-database-query-bottleneck"),

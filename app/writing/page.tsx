@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { asyncUiArticle } from "@/content/async-ui-article";
 import {
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
   Clock,
-  Lock,
 } from "lucide-react";
 import {
   absoluteUrl,
@@ -41,6 +41,10 @@ export const metadata: Metadata = {
 };
 
 const ARTICLES = [
+  {
+    ...asyncUiArticle,
+    category: `${asyncUiArticle.series} — ${asyncUiArticle.issue}`,
+  },
   {
     title: "Your Login Works. Your Authentication System Might Not.",
     slug: "/authentication-is-a-lifecycle-not-a-login-screen",
@@ -95,23 +99,6 @@ const ARTICLES = [
     thumbnail: "/lighthouse-score-website-feels-slow-hero.webp",
     thumbnailAlt: "Lighthouse performance score compared with a website that still feels slow",
     datePublished: "2026-08-17",
-  },
-];
-
-const UPCOMING_DRAFTS = [
-  {
-    title: "MongoDB Indexing Strategies That Actually Scale in Production",
-    category: "BACKEND & DATA",
-    readTime: "Coming Soon",
-    excerpt:
-      "Compound indexes, execution plan profiling, and query pipeline optimizations that keep queries under 20ms under heavy load.",
-  },
-  {
-    title: "The Micro-Interaction Hierarchy: When Animations Earn Their Time",
-    category: "UI CRAFT & SPRINGS",
-    readTime: "Coming Soon",
-    excerpt:
-      "A practical guide to physics-driven spring animations, feedback latency budgets, and reducing layout thrashing in React.",
   },
 ];
 
@@ -271,41 +258,6 @@ export default function WritingIndexPage() {
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Upcoming Drafts */}
-          <div className="mt-16 space-y-6 border-t border-ink/10 pt-12">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">In Progress</p>
-              <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                Upcoming Research &amp; Drafts
-              </h2>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {UPCOMING_DRAFTS.map((draft) => (
-                <div
-                  key={draft.title}
-                  className="flex flex-col justify-between rounded-xl border border-ink/8 bg-white/40 p-5 shadow-xs"
-                >
-                  <div>
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      <span>{draft.category}</span>
-                      <span className="inline-flex items-center gap-1 text-muted-foreground/80">
-                        <Lock className="h-3 w-3" />
-                        {draft.readTime}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 font-display text-base font-bold text-ink/80">
-                      {draft.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-                      {draft.excerpt}
-                    </p>
-                  </div>
-                </div>
               ))}
             </div>
           </div>

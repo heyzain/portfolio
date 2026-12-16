@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, ChevronRight, ExternalLink, Eye, Github, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ChevronRight, ExternalLink, Github, X } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { playgroundProjects } from "@/content/portfolio";
-import { zentrixFeatureStatus } from "@/content/zentrix-status";
 
 type ProjectFeature = {
   title: string;
@@ -393,19 +393,30 @@ function ProjectCard({ project, isActive, onClick, onPointerMove, onPointerEnter
 }
 
 function ProjectCaseStudyModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
-  const [mounted, setMounted] = useState(false);
   const modalScrollRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const isClosingRef = useRef(false);
+  const onCloseRef = useRef(onClose);
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  const requestClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      isClosingRef.current = false;
+      setIsClosing(false);
+      onCloseRef.current();
+    }, 240);
   }, []);
 
   useEffect(() => {
     if (!project) return;
 
-    setIsClosing(false);
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") requestClose();
     };
@@ -428,18 +439,9 @@ function ProjectCaseStudyModal({ project, onClose }: { project: Project | null; 
       lenis?.start?.();
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [project]);
+  }, [project, requestClose]);
 
-  const requestClose = () => {
-    if (isClosing) return;
-
-    setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(() => {
-      onClose();
-    }, 240);
-  };
-
-  if (!project || !mounted) return null;
+  if (!project) return null;
 
   const caseStudy = project.caseStudy || {
     brief: project.description || "Project case study overview.",
@@ -655,13 +657,13 @@ function ProjectCaseStudyModal({ project, onClose }: { project: Project | null; 
                   <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-accent">Feature Status &amp; Verification</p>
                   <h4 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Implementation &amp; Verification Matrix</h4>
                 </div>
-                <a
+                <Link
                   href="/projects/zentrix"
                   className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-accent hover:underline"
                 >
                   <span>View Full Verification Breakdown</span>
                   <ArrowUpRight size={14} />
-                </a>
+                </Link>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-ink/75">
                 Transparent feature-status breakdown reflecting manual testing in the codebase. Core workflows are verified; payment, messaging, and advanced preferences remain on the roadmap.
@@ -716,20 +718,20 @@ function ProjectCaseStudyModal({ project, onClose }: { project: Project | null; 
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-end">
             {project.title === "Zentrix" && (
-              <a
+              <Link
                 href="/projects/zentrix"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-5 py-3 text-sm font-bold text-accent transition hover:-translate-y-0.5 hover:bg-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 Deep Breakdown <ArrowUpRight size={16} />
-              </a>
+              </Link>
             )}
             {project.title === "LinkVault" && (
-              <a
+              <Link
                 href="/projects/linkvault"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-5 py-3 text-sm font-bold text-accent transition hover:-translate-y-0.5 hover:bg-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 Deep Breakdown <ArrowUpRight size={16} />
-              </a>
+              </Link>
             )}
             {project.liveLink ? (
               <a href={project.liveLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-paper transition hover:-translate-y-0.5 hover:bg-vermillion focus:outline-none focus:ring-2 focus:ring-ink">

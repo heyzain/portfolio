@@ -73,6 +73,7 @@ export const HangingIdCard = ({
   const prevTimeRef  = useRef<number | null>(null);
   const prevAngleRef = useRef<number>(0);
   const isDraggingRef= useRef(false);
+  const tickRef     = useRef<(now: number) => void>(() => {});
 
   const [angle, setAngle] = useState(0);
   const [isDragState, setIsDragState] = useState(false);
@@ -100,7 +101,7 @@ export const HangingIdCard = ({
       setAngle(s.angle);
 
       if (Math.abs(s.angle) > 0.001 || Math.abs(s.vel) > 0.001) {
-        rafRef.current = requestAnimationFrame(tick);
+        rafRef.current = requestAnimationFrame((nextNow) => tickRef.current(nextNow));
       } else {
         // settled perfectly at bottom
         s.angle = 0; s.vel = 0;
@@ -112,9 +113,13 @@ export const HangingIdCard = ({
         s.vel = (s.angle - prevAngleRef.current) / dt;
       }
       prevAngleRef.current = s.angle;
-      rafRef.current = requestAnimationFrame(tick);
+      rafRef.current = requestAnimationFrame((nextNow) => tickRef.current(nextNow));
     }
   }, [ropeLength]);
+
+  useEffect(() => {
+    tickRef.current = tick;
+  }, [tick]);
 
   const startPhysics = useCallback(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);

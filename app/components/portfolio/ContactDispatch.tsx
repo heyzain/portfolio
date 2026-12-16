@@ -25,6 +25,7 @@ export function ContactDispatch() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldMap>({});
   const [touched, setTouched] = useState<TouchedMap>({ name: false, email: false, message: false });
   const [phase, setPhase] = useState<Phase>("idle");
@@ -94,7 +95,7 @@ export function ContactDispatch() {
       const request = fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website }),
       });
       const [, response] = await Promise.all([typeAll(pipeline, reduced), request]);
       if (!response.ok) throw new Error("Message dispatch failed");
@@ -111,7 +112,7 @@ export function ContactDispatch() {
   };
 
   const reset = () => {
-    setName(""); setEmail(""); setMessage("");
+    setName(""); setEmail(""); setMessage(""); setWebsite("");
     setTouched({ name: false, email: false, message: false });
     setErrors({}); setLines([]); setReference(""); setPhase("idle");
     requestAnimationFrame(() => nameRef.current?.focus());
@@ -160,6 +161,7 @@ export function ContactDispatch() {
               ) : (
                 <motion.div initial={false} animate={{ opacity: 1 }} className="flex flex-1 flex-col justify-between">
                   <fieldset disabled={sending} className={cn("transition-opacity duration-300", sending && "opacity-70")}>
+                    <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0" />
                     <label className="block"><span className={labelClass}>NAME</span><input ref={nameRef} value={name} onChange={(e) => change("name", e.target.value)} onBlur={() => blur("name")} className={cn(inputClass, touched.name && errors.name && "border-vermillion/60 focus:border-vermillion focus:ring-vermillion/10")} placeholder="Ada Lovelace" />{errorFor("name")}</label>
                     <label className="mt-5 block"><span className={labelClass}>EMAIL</span><input type="email" value={email} onChange={(e) => change("email", e.target.value)} onBlur={() => blur("email")} className={cn(inputClass, touched.email && errors.email && "border-vermillion/60 focus:border-vermillion focus:ring-vermillion/10")} placeholder="ada@example.com" />{errorFor("email")}</label>
                     <label className="relative mt-5 block"><span className={labelClass}>MESSAGE</span><textarea value={message} onChange={(e) => change("message", e.target.value)} onBlur={() => blur("message")} rows={5} className={cn(inputClass, "block w-full resize-none", touched.message && errors.message && "border-vermillion/60 focus:border-vermillion focus:ring-vermillion/10")} placeholder="Let's build something reliable." />{errorFor("message")}</label>

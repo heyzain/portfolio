@@ -1,7 +1,3 @@
-// NOTE: no portrait photo was found on the source site — drop a real photo
-// into public/assets/portrait.jpg, or update this path.
-const portrait = "/assets/portrait.jpg";
-
 export const profile = {
   name: "Zain Ali",
   role: "Full-Stack Developer",
@@ -10,7 +6,6 @@ export const profile = {
   github: "github.com/heyzain",
   linkedin: "linkedin.com/in/iamzainali",
   resumeUrl: "https://drive.google.com/file/d/1XMS7GXx-FljlbCnH8Zg_n85QSIRgASQP/view?usp=sharing",
-  portrait,
 };
 
 export const education = {
@@ -107,9 +102,6 @@ export const stack = [
 // Flat list derived from the stack — used by the Background margin note.
 export const skills = stack.flatMap((l) => l.items.map((i) => i.name));
 
-// DRAFT — the two paragraphs after the first are placeholder narrative
-// written for review. Edit freely; swap in real specifics (what got you
-// started, a moment that stuck, what you actually chase in a project).
 export const essay = {
   paragraphs: [
     "I'm a self-taught developer passionate about building practical web apps. Every project I create helps me learn, improve, and get closer to real-world readiness.",

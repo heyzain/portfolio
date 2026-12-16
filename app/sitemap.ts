@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
-import { asyncUiArticle } from "@/content/async-ui-article";
+import { articles } from "@/content/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Omit lastModified until genuine per-page content revision dates are tracked.
@@ -37,35 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: absoluteUrl(asyncUiArticle.slug),
-      changeFrequency: "monthly",
+    ...articles.map((article) => ({
+      url: absoluteUrl(article.slug),
+      changeFrequency: "monthly" as const,
       priority: 0.85,
-    },
-    {
-      url: absoluteUrl("/react-page-slow-database-query-bottleneck"),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: absoluteUrl("/structuring-full-stack-react-apps-for-speed"),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: absoluteUrl("/react-ui-buggy-remembers-too-much"),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: absoluteUrl("/lighthouse-score-green-website-feels-slow"),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: absoluteUrl("/authentication-is-a-lifecycle-not-a-login-screen"),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
+    })),
   ];
 }
